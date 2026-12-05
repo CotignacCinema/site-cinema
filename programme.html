@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Programme à imprimer · Cinéma Marcel Pagnol · Cotignac</title>
+  <meta name="description" content="La grille des horaires du Cinéma Marcel Pagnol de Cotignac, à imprimer ou à enregistrer en PDF.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/polices.css">
+  <style>
+    :root { --red: #D61F26; --red-vif: #FF3131; --cream: #F7F3E8; --beige: #F2EBDC; --ink: #1F1A17; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: #E9E2D3; color: var(--ink); font-family: "DM Sans", system-ui, sans-serif;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Barre d'outils (écran seulement) */
+    .outils { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; padding: 18px 16px; }
+    .outils a, .outils button { font: 800 .82rem/1 Montserrat, sans-serif; text-transform: uppercase; letter-spacing: .04em;
+      border-radius: 999px; padding: 12px 18px; cursor: pointer; text-decoration: none; border: 2px solid var(--red); }
+    .outils button { background: var(--red); color: #fff; }
+    .outils a { background: transparent; color: var(--red); }
+    .outils p { width: 100%; text-align: center; margin: 4px 0 0; font-size: .85rem; color: #6b5f55; }
+
+    /* La feuille A4 */
+    .feuille { width: 210mm; min-height: 297mm; margin: 0 auto 30px; background: var(--cream); position: relative;
+      padding: 12mm 26mm 10mm; box-shadow: 0 10px 30px rgba(31,26,23,.18); overflow: hidden; }
+    .vertical { position: absolute; top: 0; bottom: 0; width: 22mm; display: flex; align-items: center; justify-content: center; }
+    .vertical span { font: 900 15.5mm/1 Montserrat, sans-serif; color: var(--red); white-space: nowrap; letter-spacing: .02em; }
+    .vertical.g { left: 2mm; } .vertical.g span { transform: rotate(-90deg); }
+    .vertical.d { right: 2mm; } .vertical.d span { transform: rotate(90deg); }
+
+    .entete { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7mm; margin: 0 0 8mm; text-align: center; }
+    .entete img { height: 42mm; }
+    .entete .periode { margin: 0; font: 800 4.6mm/1.2 Montserrat, sans-serif; text-transform: uppercase; color: var(--ink); letter-spacing: .04em; }
+    .entete .periode small { display: block; font: 500 3.2mm/1.4 "DM Sans", sans-serif; text-transform: none; letter-spacing: 0; color: #6b5f55; }
+
+    .semaine { break-inside: avoid; margin-top: 4.5mm; }
+    .semaine h2 { margin: 0 0 1.6mm; text-align: center; font: 800 5mm/1.1 Montserrat, sans-serif; color: var(--red); }
+    table { width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; }
+    th, td { border: .35mm solid var(--red); text-align: center; vertical-align: middle; padding: 1.3mm 1mm; }
+    th { font: 800 2.9mm/1.1 Montserrat, sans-serif; color: #fff; background: var(--red); text-transform: uppercase; letter-spacing: .03em; }
+    th:first-child { background: var(--red); }
+    td.film { text-align: left; padding-left: 2.4mm; font: 700 2.85mm/1.25 Montserrat, sans-serif; text-transform: uppercase; color: var(--ink); }
+    td.film em { font-style: normal; font-weight: 700; color: var(--red); }
+    td.h { font: 800 3.2mm/1 Montserrat, sans-serif; color: var(--red); }
+    tbody tr:nth-child(even) td { background: #FBF8F1; }
+    col.c-film { width: 44%; }
+
+    .pied { display: grid; grid-template-columns: 24mm 1fr 24mm; gap: 5mm; align-items: center; margin-top: 5mm; break-inside: avoid; }
+    .qr { text-align: center; font: 800 2.6mm/1.2 Montserrat, sans-serif; color: var(--red); text-transform: uppercase; }
+    .qr img { width: 22mm; height: 22mm; display: block; margin: 0 auto 1.2mm; }
+    .tarifs { text-align: center; }
+    .tarifs h3 { margin: 0 0 1.5mm; font: 900 5mm/1 Montserrat, sans-serif; color: var(--red); text-transform: uppercase; }
+    .tarifs p { margin: .5mm 0; font-size: 3.1mm; line-height: 1.35; }
+    .tarifs b { color: var(--red); }
+    .tarifs .abo { display: inline-block; margin-top: 1.5mm; padding: 1.2mm 3mm; border-radius: 2mm; background: var(--red); color: #fff; font-size: 2.9mm; }
+    .tarifs .abo b { color: #fff; }
+    .adresse { margin-top: 3mm; text-align: center; font-size: 2.8mm; color: #6b5f55; }
+    .vide { text-align: center; padding: 30mm 0; font-size: 4mm; }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: none; }
+      .outils { display: none; }
+      .feuille { margin: 0; box-shadow: none; width: 210mm; height: 297mm; }
+    }
+    @media screen and (max-width: 840px) {
+      .feuille { transform-origin: top left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="outils">
+    <button type="button" onclick="window.print()">Imprimer / enregistrer en PDF</button>
+    <a href="index.html">← Retour au site</a>
+  </div>
+
+  <div class="feuille" id="feuille">
+    <div class="vertical g" aria-hidden="true"><span>HORAIRES CINÉMA</span></div>
+    <div class="vertical d" aria-hidden="true"><span>MARCEL PAGNOL</span></div>
+
+    <header class="entete">
+      <img src="img/logo-rouge-profond-hd.png" alt="Cinéma Marcel Pagnol">
+      <p class="periode" id="periode">Programme</p>
+    </header>
+
+    <div id="semaines"></div>
+
+  </div>
+
+  <script src="js/programme.js"></script>
+  <script>
+  (function () {
+    var P = window.PROGRAMME || {}, films = P.films || [];
+    var JOURS = ["DIM", "LUN", "MAR", "MER", "JEU", "VEN", "SAM"];
+    var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    function d(iso) { var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+    function iso(x) { return x.getFullYear() + "-" + ("0" + (x.getMonth() + 1)).slice(-2) + "-" + ("0" + x.getDate()).slice(-2); }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function lundi(x) { var y = new Date(x); y.setDate(y.getDate() - ((y.getDay() + 6) % 7)); return y; }
+    function minutes(h) { var m = /(\d{1,2})\s*h\s*(\d{0,2})/i.exec(h || ""); return m ? (+m[1]) * 60 + (+(m[2] || 0)) : 0; }
+    function heure(h) { return String(h).toUpperCase(); }
+
+    // On imprime à partir du lundi de la semaine en cours
+    var debut = iso(lundi(new Date()));
+    var lignes = [];
+    films.forEach(function (f) {
+      if (f.titre === "Film surprise" && false) return;
+      var francais = /^France/.test(f.infos || "");
+      (f.seances || []).forEach(function (s) {
+        if (s.date < debut) return;
+        lignes.push({ f: f, s: s, francais: francais });
+      });
+    });
+    var box = document.getElementById("semaines");
+    if (!lignes.length) { box.innerHTML = '<p class="vide">Le prochain programme arrive bientôt !</p>'; return; }
+
+    // Regroupement par semaine (lundi → dimanche)
+    var sem = {};
+    lignes.forEach(function (l) { var k = iso(lundi(d(l.s.date))); (sem[k] = sem[k] || []).push(l); });
+    var cles = Object.keys(sem).sort();
+
+    function libelle(l, versionsDuFilm) {
+      var extra = [];
+      extra.push(l.s.version || "VF");
+      if (l.f.type === "avant-premiere") extra.push("avant-première");
+      if (l.f.type === "social-club") extra.push("Film Social Club");
+      return esc(l.f.titre) + (extra.length ? " <em>(" + esc(extra.join(", ")) + ")</em>" : "");
+    }
+
+    box.innerHTML = cles.map(function (k) {
+      var L = sem[k];
+      var jours = Array.from(new Set(L.map(function (l) { return l.s.date; }))).sort();
+      // une ligne par film + version, dans l'ordre de la première séance
+      var rangs = {}, ordre = [];
+      L.slice().sort(function (a, b) { return (a.s.date + minutes(a.s.heure) / 10000) < (b.s.date + minutes(b.s.heure) / 10000) ? -1 : 1; })
+        .forEach(function (l) {
+          var id = l.f.titre + "|" + (l.s.version || "");
+          if (!rangs[id]) { rangs[id] = { l: l, h: {} }; ordre.push(id); }
+          (rangs[id].h[l.s.date] = rangs[id].h[l.s.date] || []).push(heure(l.s.heure));
+        });
+      var d1 = d(jours[0]), d2 = d(jours[jours.length - 1]);
+      var titre = "Du " + d1.getDate() + (d1.getMonth() !== d2.getMonth() ? " " + MOIS[d1.getMonth()] : "") + " au " + d2.getDate() + " " + MOIS[d2.getMonth()];
+      if (jours.length === 1) titre = "Le " + d1.getDate() + " " + MOIS[d1.getMonth()];
+      return '<section class="semaine"><h2>' + titre + "</h2><table><colgroup><col class=\"c-film\">" +
+        jours.map(function () { return "<col>"; }).join("") + "</colgroup><thead><tr><th></th>" +
+        jours.map(function (j) { var x = d(j); return "<th>" + JOURS[x.getDay()] + " " + ("0" + x.getDate()).slice(-2) + "</th>"; }).join("") +
+        "</tr></thead><tbody>" +
+        ordre.map(function (id) {
+          var r = rangs[id];
+          return '<tr><td class="film">' + libelle(r.l) + "</td>" +
+            jours.map(function (j) { return '<td class="h">' + (r.h[j] ? r.h[j].join(" · ") : "") + "</td>"; }).join("") + "</tr>";
+        }).join("") + "</tbody></table></section>";
+    }).join("");
+
+    var a = d(lignes.map(function (l) { return l.s.date; }).sort()[0]);
+    var b = d(lignes.map(function (l) { return l.s.date; }).sort().pop());
+    document.getElementById("periode").innerHTML = "Programme du " + a.getDate() + (a.getMonth() !== b.getMonth() ? " " + MOIS[a.getMonth()] : "") +
+      " au " + b.getDate() + " " + MOIS[b.getMonth()] + " " + b.getFullYear() + "";
+
+    // Sur petit écran, on réduit la feuille pour qu'elle tienne dans la largeur
+    function ajuste() {
+      var f = document.getElementById("feuille"), w = window.innerWidth;
+      var px = 210 * 96 / 25.4;
+      if (w < px + 20) { var k = (w - 16) / px; f.style.transform = "scale(" + k + ")"; f.style.marginBottom = (-(1 - k) * f.offsetHeight + 20) + "px"; f.style.marginLeft = "8px"; }
+      else { f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; }
+    }
+    window.addEventListener("resize", ajuste); ajuste();
+    window.addEventListener("beforeprint", function () { var f = document.getElementById("feuille"); f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; });
+    window.addEventListener("afterprint", ajuste);
+  })();
+  </script>
+</body>
+</html>

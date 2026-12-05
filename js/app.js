@@ -346,25 +346,20 @@
   if (y) y.textContent = now.getFullYear();
 })();
 
-/* Mini-carte Google Maps dans « Adresse » : chargée seulement au clic du visiteur
-   (aucun cookie Google tant qu'il ne l'a pas demandée). Dans l'aperçu, où les cartes
-   externes sont bloquées, le clic ouvre simplement Google Maps. */
+/* Mini-carte OpenStreetMap dans « Adresse » : affichée directement (pas de cookie de suivi,
+   donc pas besoin de bandeau). Dans l'aperçu, où les cartes externes sont bloquées,
+   on garde le dessin de carte, qui ouvre le plan au clic. */
 (function () {
   var box = document.querySelector(".mini-map");
   if (!box) return;
-  var lien = box.querySelector(".mini-map-repli");
   var apercu = !/^https?:$/.test(location.protocol) || /claude|anthropic/.test(location.hostname);
-  if (!lien || apercu) return;
-  lien.addEventListener("click", function (e) {
-    e.preventDefault();
-    var f = document.createElement("iframe");
-    f.src = box.getAttribute("data-embed");
-    f.title = "Plan d'accès au Cinéma Marcel Pagnol";
-    f.referrerPolicy = "no-referrer-when-downgrade";
-    f.setAttribute("allowfullscreen", "");
-    box.innerHTML = "";
-    box.appendChild(f);
-  });
+  if (apercu) return;
+  var f = document.createElement("iframe");
+  f.src = box.getAttribute("data-embed");
+  f.title = "Plan d'accès au Cinéma Marcel Pagnol";
+  f.loading = "lazy";
+  f.referrerPolicy = "no-referrer";
+  box.appendChild(f);
 })();
 
 /* Formulaire de contact : envoi direct via Formspree (messages reçus par e-mail).

@@ -28,3 +28,17 @@ window.addEventListener("load", function () {
   var cible = document.getElementById(decodeURIComponent(location.hash.slice(1)));
   if (cible) setTimeout(function () { cible.scrollIntoView(); }, 50);
 });
+/* Newsletter : l'adresse saisie est transmise à notre page Substack, qui confirme l'inscription */
+(function () {
+  var f = document.getElementById("form-newsletter");
+  if (!f) return;
+  var statut = document.querySelector(".nl-statut");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var mail = (f.email.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { if (statut) statut.textContent = "Merci d'indiquer une adresse e-mail valide."; f.email.focus(); return; }
+    window.open("https://cinma.substack.com/subscribe?email=" + encodeURIComponent(mail), "_blank", "noopener");
+    if (statut) statut.textContent = "Dernière étape : confirmez votre inscription sur la page qui vient de s'ouvrir.";
+    f.reset();
+  });
+})();

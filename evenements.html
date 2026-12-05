@@ -7,9 +7,16 @@
   <meta name="description" content="Avant-premières, The Film Social Club, ciné-dîners et séances jeune public au Cinéma Marcel Pagnol de Cotignac.">
   <meta property="og:title" content="Cinéma Marcel Pagnol · Cotignac">
   <meta property="og:description" content="Programme, avant-premières et soirées du cinéma de Cotignac (Var).">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cinéma Marcel Pagnol · Cotignac">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://sweet-dragon-fe2e41.netlify.app/evenements.html">
+  <meta property="og:image" content="https://sweet-dragon-fe2e41.netlify.app/img/apercu-partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo du Cinéma Marcel Pagnol, Cotignac">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/polices.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F7F3E8'/%3E%3Cg fill='%23FF3131'%3E%3Cpath d='M9 29l40-15 3 7-40 15z'/%3E%3Crect x='10' y='35' width='45' height='16' rx='2'/%3E%3C/g%3E%3Cg fill='%23F7F3E8'%3E%3Cpath d='M18 38h7l-4 10h-7zM31 38h7l-4 10h-7zM44 38h7l-4 10h-7z'/%3E%3C/g%3E%3C/svg%3E">
 </head>
@@ -45,10 +52,10 @@
           <a href="toiles-du-sud.html">Toiles du Sud</a>
         </div>
         <div class="nav-d">
+          <a href="le-cinema.html">Le cinéma</a>
           <a href="partenaires.html">Partenaires</a>
           <a href="index.html#infos">Infos</a>
-          <a href="index.html#newsletter">Newsletter</a>
-        </div>
+          </div>
       </nav>
     </div>
   </header>
@@ -95,15 +102,67 @@
       </div>
     </section>
 
+    <section class="band band-beige" id="scolaires">
+      <div class="wrap scolaires">
+        <div>
+          <p class="kicker">Écoles, centres de loisirs, associations, groupes</p>
+          <h2 class="title">Scolaires et groupes</h2>
+          <p class="intro">Le cinéma accueille les classes et les groupes, jusqu'à 54 personnes, pour des séances sur réservation, en journée. On choisit ensemble le film, la date et l'horaire, et la séance peut être suivie d'un échange autour du film.</p>
+          <p class="dispositifs">Salle partenaire des dispositifs <b>École et cinéma</b> et <b>Collège au cinéma</b>.</p>
+        </div>
+        <ul class="scolaires-liste">
+          <li>Écoles, collèges et lycées</li>
+          <li>Centres de loisirs et périscolaire</li>
+          <li>Associations, clubs, maisons de retraite</li>
+          <li>Comités d'entreprise et groupes d'amis</li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <h3 class="form-titre">Organiser une séance</h3>
+        <form id="form-groupe" class="contact-form form-groupe" action="https://formspree.io/f/xkjbwzwz" method="POST" novalidate>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <div class="contact-ligne">
+            <label><span class="lbl">Établissement / structure <span class="req" aria-hidden="true">*</span></span><input type="text" name="structure" autocomplete="organization" required></label>
+            <label><span class="lbl">Type de groupe</span>
+              <select name="type">
+                <option value="">Choisir…</option>
+                <option>École maternelle / élémentaire</option>
+                <option>Collège</option>
+                <option>Lycée</option>
+                <option>Centre de loisirs / périscolaire</option>
+                <option>Association, club, maison de retraite</option>
+                <option>Autre groupe</option>
+              </select>
+            </label>
+          </div>
+          <div class="contact-ligne">
+            <label><span class="lbl">Nom du contact <span class="req" aria-hidden="true">*</span></span><input type="text" name="nom" autocomplete="name" required></label>
+            <label><span class="lbl">E-mail <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <div class="contact-ligne contact-ligne-3">
+            <label><span class="lbl">Téléphone</span><input type="tel" name="telephone" autocomplete="tel"></label>
+            <label><span class="lbl">Nombre de participants</span><input type="number" name="participants" min="1" max="54" inputmode="numeric" placeholder="54 max."></label>
+            <label><span class="lbl">Période souhaitée</span><input type="text" name="periode" placeholder="ex. semaine du 12 janvier"></label>
+          </div>
+          <label><span class="lbl">Votre projet <span class="req" aria-hidden="true">*</span></span><textarea name="message" rows="4" required placeholder="Âge ou niveau des participants, film souhaité ou thème, dispositif (École et cinéma, Collège au cinéma), besoin d'un échange après la séance…"></textarea></label>
+          <div class="contact-actions">
+            <button type="submit" class="btn btn-red">Envoyer la demande</button>
+            <p class="contact-statut" role="status" aria-live="polite"></p>
+          </div>
+          <p class="form-rgpd">Vos informations servent uniquement à répondre à votre demande. <a href="confidentialite.html">En savoir plus sur vos données</a>.</p>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a class="logo logo-light" href="index.html#top">
+      <div class="footer-centre"><a class="logo logo-light" href="index.html#top">
         <img class="logo-img" src="img/logo-beige.png" width="62" height="76" alt="Cinéma Marcel Pagnol">
-      </a>
-      <p>Le Grainage, 8 rue Saint-Joseph · 83570 Cotignac<br>Association Cotignac Cinéma</p>
-      <p><a href="partenaires.html">Nos partenaires</a><br><a href="mentions-legales.html">Mentions légales</a><br><a href="index.html#contact">Contact</a></p>
+      </a><p class="footer-reseaux"><a href="https://www.facebook.com/share/1FUwyadnaA/" target="_blank" rel="noopener" aria-label="Facebook du Cinéma Marcel Pagnol"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a><a href="https://www.instagram.com/cotignac_cinema/" target="_blank" rel="noopener" aria-label="Instagram du Cinéma Marcel Pagnol"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7C14.1 2.6 9.9 2.6 8.4 2.7 6.9 2.8 5.6 3.1 4.5 4.2S3 6.6 2.9 8.1c-.1 1.5-.1 5.7 0 7.2.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 5.7.1 7.2 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-5.7 0-7.2zm-2 9.1c-.3.8-.9 1.4-1.7 1.7-1.2.5-3.9.4-5.3.4s-4.1.1-5.3-.4c-.8-.3-1.4-.9-1.7-1.7-.5-1.2-.4-3.9-.4-5.3s-.1-4.1.4-5.3c.3-.8.9-1.4 1.7-1.7 1.2-.5 3.9-.4 5.3-.4s4.1-.1 5.3.4c.8.3 1.4.9 1.7 1.7.5 1.2.4 3.9.4 5.3s.1 4.1-.4 5.3z"/></svg></a></p></div>
+      <p class="footer-adresse"><strong>Cinéma Marcel Pagnol</strong><br>Le Grainage, 8 rue Saint-Joseph<br>83 570 Cotignac<br><a href="tel:+33494691343">04 94 69 13 43</a></p>
+      <nav class="footer-liens" aria-label="Liens utiles"><a href="le-cinema.html">Le cinéma · Nous soutenir</a><a href="partenaires.html">Nos partenaires</a><span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span><a href="index.html#contact">Contact</a><a href="index.html#newsletter">Newsletter</a><a href="programme.html">Programme à imprimer</a></nav>
     </div>
     <p class="copy">© <span id="annee">2026</span> Cinéma Marcel Pagnol</p>
   </footer>
@@ -115,6 +174,7 @@
 
   <script src="js/programme.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/formulaire-groupe.js"></script>
   <script src="js/haut.js"></script>
 </body>
 </html>
