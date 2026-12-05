@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Les Toiles du Sud · Festival de cinéma en plein air · Cotignac</title>
+  <meta name="description" content="Les Toiles du Sud : festival de cinéma en plein air au Théâtre du Rocher de Cotignac, chaque été depuis 2006. Programme, hors les murs, tarifs et accès.">
+  <meta property="og:title" content="Cinéma Marcel Pagnol · Cotignac">
+  <meta property="og:description" content="Programme, avant-premières et soirées du cinéma de Cotignac (Var).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/festival.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F7F3E8'/%3E%3Cg fill='%23FF3131'%3E%3Cpath d='M9 29l40-15 3 7-40 15z'/%3E%3Crect x='10' y='35' width='45' height='16' rx='2'/%3E%3C/g%3E%3Cg fill='%23F7F3E8'%3E%3Cpath d='M18 38h7l-4 10h-7zM31 38h7l-4 10h-7zM44 38h7l-4 10h-7z'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Logo (dessin du clap réutilisé dans l'en-tête et le pied de page) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="clap" viewBox="0 -24 122 76">
+        <g transform="rotate(-20 6 30)">
+          <rect x="4" y="18" width="112" height="12" rx="2" fill="currentColor"/>
+          <g fill="#fff"><path d="M16 20h10l-6 8H10z"/><path d="M38 20h10l-6 8H32z"/><path d="M60 20h10l-6 8H54z"/><path d="M82 20h10l-6 8H76z"/><path d="M104 20h8l-6 8H98z"/></g>
+        </g>
+        <rect x="4" y="34" width="112" height="16" rx="2" fill="currentColor"/>
+        <g fill="#fff"><path d="M18 37h12l-6 10H12z"/><path d="M44 37h12l-6 10H38z"/><path d="M70 37h12l-6 10H64z"/><path d="M96 37h12l-6 10H90z"/></g>
+        <circle cx="7" cy="32" r="5" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner header-centre">
+      <a class="logo" href="index.html#top" aria-label="Cinéma Marcel Pagnol, accueil">
+        <img class="logo-img" src="img/logo-rouge-profond-hd.png" width="62" height="76" alt="Cinéma Marcel Pagnol">
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav">
+        <div class="nav-g">
+          <a href="index.html#horaires">Horaires</a>
+          <a href="evenements.html">Évènements</a>
+          <a href="toiles-du-sud.html" aria-current="page">Toiles du Sud</a>
+        </div>
+        <div class="nav-d">
+          <a href="partenaires.html">Partenaires</a>
+          <a href="index.html#infos">Infos</a>
+          <a href="index.html#newsletter">Newsletter</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  
+  <main id="top" class="tds">
+
+    <section class="band tds-hero">
+      <div class="wrap">
+        <div class="tds-box tds-bloc">
+          <img class="tds-bloc-img" src="img/tds-banderole.jpg" width="1536" height="389" alt="Les Toiles du Sud, 20 ans : illustration du village de Cotignac en fête, cinéma en plein air au Théâtre du Rocher">
+          <div class="tds-bloc-texte">
+            <h1 class="sr-only">Les Toiles du Sud</h1>
+            <p class="tds-kicker">Festival de cinéma en plein air · depuis 2006</p>
+            <p class="tds-lead">Chaque été, le Théâtre du Rocher de Cotignac devient une salle de cinéma à ciel ouvert. Avant-premières, films grand public et ciné-concerts, à partager en famille ou entre amis.</p>
+            <div id="tds-statut" class="tds-statut"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="logo logo-light" href="index.html#top">
+        <img class="logo-img" src="img/logo-beige.png" width="62" height="76" alt="Cinéma Marcel Pagnol">
+      </a>
+      <p>Le Grainage, 8 rue Saint-Joseph · 83570 Cotignac<br>Association Cotignac Cinéma</p>
+      <p><a href="partenaires.html">Nos partenaires</a><br><a href="mentions-legales.html">Mentions légales</a><br><a href="index.html#contact">Contact</a></p>
+    </div>
+    <p class="copy">© <span id="annee">2026</span> Cinéma Marcel Pagnol</p>
+  </footer>
+
+  <script src="js/festival.js"></script>
+  <script src="js/festival-app.js"></script>
+  <script>
+    (function () {
+      var btn = document.querySelector(".burger"), nav = document.getElementById("menu");
+      if (btn && nav) btn.addEventListener("click", function () { btn.setAttribute("aria-expanded", nav.classList.toggle("open")); });
+      var y = document.getElementById("annee"); if (y) y.textContent = new Date().getFullYear();
+    })();
+  </script>
+  <script src="js/haut.js"></script>
+</body>
+</html>

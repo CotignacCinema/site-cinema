@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinéma Marcel Pagnol · Cotignac</title>
+  <meta name="description" content="Le cinéma de Cotignac, en plein cœur du village. Programme, avant-premières, ciné-club, ciné-dîners et séances jeune public.">
+  <meta property="og:title" content="Cinéma Marcel Pagnol · Cotignac">
+  <meta property="og:description" content="Programme, avant-premières et soirées du cinéma de Cotignac (Var).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/festival.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F7F3E8'/%3E%3Cg fill='%23FF3131'%3E%3Cpath d='M9 29l40-15 3 7-40 15z'/%3E%3Crect x='10' y='35' width='45' height='16' rx='2'/%3E%3C/g%3E%3Cg fill='%23F7F3E8'%3E%3Cpath d='M18 38h7l-4 10h-7zM31 38h7l-4 10h-7zM44 38h7l-4 10h-7z'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- Logo (dessin du clap réutilisé dans l'en-tête et le pied de page) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="clap" viewBox="0 -24 122 76">
+        <g transform="rotate(-20 6 30)">
+          <rect x="4" y="18" width="112" height="12" rx="2" fill="currentColor"/>
+          <g fill="#fff"><path d="M16 20h10l-6 8H10z"/><path d="M38 20h10l-6 8H32z"/><path d="M60 20h10l-6 8H54z"/><path d="M82 20h10l-6 8H76z"/><path d="M104 20h8l-6 8H98z"/></g>
+        </g>
+        <rect x="4" y="34" width="112" height="16" rx="2" fill="currentColor"/>
+        <g fill="#fff"><path d="M18 37h12l-6 10H12z"/><path d="M44 37h12l-6 10H38z"/><path d="M70 37h12l-6 10H64z"/><path d="M96 37h12l-6 10H90z"/></g>
+        <circle cx="7" cy="32" r="5" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner header-centre">
+      <a class="logo" href="#top" aria-label="Cinéma Marcel Pagnol, accueil">
+        <img class="logo-img" src="img/logo-rouge-profond-hd.png" width="62" height="76" alt="Cinéma Marcel Pagnol">
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav">
+        <div class="nav-g">
+          <a href="#horaires">Horaires</a>
+          <a href="evenements.html">Évènements</a>
+          <a href="toiles-du-sud.html">Toiles du Sud</a>
+        </div>
+        <div class="nav-d">
+          <a href="partenaires.html">Partenaires</a>
+          <a href="#infos">Infos</a>
+          <a href="#newsletter">Newsletter</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero hero-seances" id="prochaines">
+      <div class="wrap">
+        <h1 class="visually-hidden">Cinéma Marcel Pagnol, Cotignac</h1>
+        <div class="title-row">
+          <h2 id="prochaines-titre" class="title">Prochaines séances</h2>
+        </div>
+        <div id="liste-prochaines" class="grid grid-4"></div>
+      </div>
+    </section>
+
+
+    <section id="affiche" class="band">
+      <div class="wrap">
+        <div class="title-row">
+          <h2 class="title">À l'affiche</h2>
+          <span id="periode" class="pill"></span>
+        </div>
+
+        <div id="avant-premieres" class="sous-partie">
+          <h3 class="sous-titre">Avant-premières</h3>
+          <p class="intro">Des films en exclusivité, avant leur sortie. Séances uniques, places limitées&nbsp;: pensez à réserver&nbsp;!</p>
+          <div id="liste-avant-premieres" class="grid grid-4"></div>
+          <p class="lien-rdv"><a class="more" href="evenements.html">Film Social Club, ciné-dîners, séances enfants&nbsp;: tous nos rendez-vous →</a></p>
+        </div>
+
+        <h3 class="sous-titre">Les films</h3>
+        <div id="liste-affiche" class="grid grid-4"></div>
+      </div>
+    </section>
+
+    <section id="horaires" class="band band-horaires">
+      <div class="horaires-box">
+      <div class="wrap">
+        <h2 class="title">Horaires des séances</h2>
+      </div>
+      <div class="jours-bar">
+        <div class="wrap jours-wrap">
+          <button class="jours-nav prev" aria-label="Jours précédents">‹</button>
+          <div id="jours" class="jours" role="tablist" aria-label="Choisir un jour"></div>
+          <button class="jours-nav next" aria-label="Jours suivants">›</button>
+        </div>
+      </div>
+      <div class="wrap">
+        <p id="jour-titre" class="jour-titre"></p>
+        <div id="seances-jour" class="seances-jour"></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="band tds-teaser" aria-labelledby="tds-teaser-titre">
+      <div class="wrap tds-teaser-inner">
+        <img src="img/tds-logo.png" width="180" height="205" alt="Les Toiles du Sud, 20 ans">
+        <div>
+          <h2 id="tds-teaser-titre">Les Toiles du Sud</h2>
+          <p>Chaque été depuis 2006, le Théâtre du Rocher de Cotignac devient un cinéma en plein air : avant-premières, films grand public et ciné-concerts sous les étoiles du Haut-Var.</p>
+          <a class="tds-btn" href="toiles-du-sud.html">Découvrir le festival →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="infos" class="band">
+      <div class="wrap">
+        <h2 class="title">Infos pratiques</h2>
+        <div class="grid grid-3">
+          <div class="info-card">
+            <h3>Adresse</h3>
+            <p>Cinéma Marcel Pagnol<br>Le Grainage<br>8 rue Saint-Joseph<br>83570 Cotignac</p>
+            <div class="mini-map" data-embed="https://maps.google.com/maps?q=Cin%C3%A9ma%20Marcel%20Pagnol%2C%208%20rue%20Saint-Joseph%2C%2083570%20Cotignac&amp;z=16&amp;output=embed">
+              <a class="mini-map-repli" href="https://www.google.com/maps/search/?api=1&amp;query=Cin%C3%A9ma%20Marcel%20Pagnol%2C%208%20rue%20Saint-Joseph%2C%2083570%20Cotignac" target="_blank" rel="noopener" aria-label="Afficher la carte Google Maps">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
+                <span>Le Grainage · Cotignac</span>
+                <small>Afficher la carte Google Maps</small>
+              </a>
+            </div>
+            <a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=Cin%C3%A9ma%20Marcel%20Pagnol%2C%208%20rue%20Saint-Joseph%2C%2083570%20Cotignac" target="_blank" rel="noopener">Voir sur la carte →</a>
+          </div>
+          <div class="info-card">
+            <h3>Tarifs</h3>
+            <ul class="prices">
+              <li><span>Plein tarif</span><b>7&nbsp;€</b></li>
+              <li><span>Tarif réduit<small>Étudiants, + de 60 ans, demandeurs d'emploi</small></span><b>6,50&nbsp;€</b></li>
+              <li><span>Moins de 14 ans</span><b>4&nbsp;€</b></li>
+              <li><span>Film Social Club</span><b>10&nbsp;€</b></li>
+            </ul>
+            <div class="carte-abo">
+              <p class="carte-abo-titre">Carte abonnement</p>
+              <p class="carte-abo-creation"><span>Création de la carte</span><b>3&nbsp;€</b></p>
+              <p class="carte-abo-sous">Puis rechargez-la&nbsp;:</p>
+              <ul>
+                <li><span>6 places</span><b>36&nbsp;€</b></li>
+                <li><span>10 places</span><b>60&nbsp;€</b></li>
+              </ul>
+            </div>
+            <a class="more" href="https://www.cotignac-marcel-pagnol.cotecine.fr/reserver/" target="_blank" rel="noopener">Acheter ses places en ligne →</a>
+          </div>
+          <div class="info-card">
+            <h3>Contact</h3>
+            <p>Téléphone&nbsp;: <a class="contact-link" href="tel:+33494691343">04&nbsp;94&nbsp;69&nbsp;13&nbsp;43</a><br>E-mail&nbsp;: <a class="contact-link" href="mailto:cotignaccinema@gmail.com">cotignaccinema@gmail.com</a></p>
+            <p class="socials">
+              <a href="https://www.facebook.com/share/1FUwyadnaA/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/cotignac_cinema/" target="_blank" rel="noopener">Instagram</a>
+            </p>
+          </div>
+        </div>
+
+        <div id="contact" class="contact-bloc">
+          <h2 class="contact-titre">Une suggestion, une question, n'hésitez pas à nous contacter</h2>
+          <form id="form-contact" class="contact-form" action="https://formspree.io/f/xkjbwzwz" method="POST" novalidate>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+            <div class="contact-ligne">
+              <label><span class="lbl">E-mail <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
+              <label><span class="lbl">Nom <span class="req" aria-hidden="true">*</span></span><input type="text" name="nom" autocomplete="name" required></label>
+            </div>
+            <label><span class="lbl">Message <span class="req" aria-hidden="true">*</span></span><textarea name="message" rows="5" required></textarea></label>
+            <div class="contact-actions">
+              <button type="submit" class="btn btn-red">Envoyer le message</button>
+              <p class="contact-statut" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsletter" class="newsletter">
+      <div class="wrap nl-inner">
+        <div>
+          <h2 class="title title-light">Newsletter</h2>
+          <p>Pour tout savoir sur la programmation, les avant-premières et les évènements spéciaux, abonnez-vous à notre newsletter.</p>
+        </div>
+        <div class="nl-cta">
+          <a class="btn btn-dark btn-big" href="https://cinma.substack.com/subscribe" target="_blank" rel="noopener">S'abonner à la newsletter →</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="logo logo-light" href="#top">
+        <img class="logo-img" src="img/logo-beige.png" width="62" height="76" alt="Cinéma Marcel Pagnol">
+      </a>
+      <p>Le Grainage, 8 rue Saint-Joseph · 83570 Cotignac<br>Association Cotignac Cinéma</p>
+      <p><a href="partenaires.html">Nos partenaires</a><br><a href="mentions-legales.html">Mentions légales</a><br><a href="#contact">Contact</a></p>
+    </div>
+    <p class="copy">© <span id="annee">2026</span> Cinéma Marcel Pagnol</p>
+  </footer>
+
+  <dialog id="fiche" class="fiche" aria-label="Fiche du film">
+    <button class="fiche-close" aria-label="Fermer">×</button>
+    <div class="fiche-body"></div>
+  </dialog>
+
+  <script src="js/programme.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/haut.js"></script>
+</body>
+</html>

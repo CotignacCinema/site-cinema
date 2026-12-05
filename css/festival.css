@@ -1,0 +1,114 @@
+/* ======================================================================
+   LES TOILES DU SUD — même construction que le site du cinéma,
+   couleurs du festival : nuit, jaune, orange, crème
+   ====================================================================== */
+:root {
+  --tds-night: #121110;
+  --tds-night-2: #221F1C;
+  --tds-yellow: #F7C744;
+  --tds-orange: #F4A623;
+  --tds-orange-text: #A35F00;   /* orange lisible sur fond clair */
+  --tds-cream: #F3ECDD;
+}
+
+/* ----- Encart sur la page d'accueil ----- */
+.tds-teaser { background: var(--cream); }
+.tds-teaser-inner { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 40px; align-items: center; background: var(--tds-night); color: var(--tds-cream); border-radius: 18px; padding: 36px 40px; box-shadow: 0 16px 36px rgba(31,26,23,.18); }
+.tds-teaser img { width: 170px; height: auto; }
+.tds-teaser h2 { font: 900 32px/1.05 var(--display); text-transform: uppercase; margin: 6px 0 12px; color: var(--tds-cream); }
+.tds-teaser h2::after { content: ""; display: block; width: 56px; height: 6px; background: var(--tds-yellow); margin-top: 12px; }
+.tds-teaser p { max-width: 60ch; margin: 0 0 20px; color: rgba(243,236,221,.8); }
+.tds-kicker { font: 800 .7rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--tds-yellow) !important; margin: 0; }
+.tds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 20px; border-radius: 8px; background: var(--tds-yellow); color: var(--tds-night); font: 800 14px/1 var(--display); letter-spacing: .05em; text-transform: uppercase; text-decoration: none; transition: background .15s, transform .15s; }
+.tds-btn:hover { background: var(--tds-orange); transform: translateY(-1px); }
+
+/* ----- Page du festival ----- */
+.tds .title::after { background: var(--tds-orange); }
+.tds .more { color: var(--tds-orange-text); }
+.nav a[aria-current="page"] { color: var(--red); }
+.tds-box { border-radius: 18px; box-shadow: 0 16px 36px rgba(31,26,23,.16); overflow: hidden; }
+
+/* Accueil du festival : encart nuit */
+.tds-hero { padding-bottom: 0; }
+.tds-hero-box { background: var(--tds-night); color: var(--tds-cream); display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 48px; align-items: center; padding: 44px 48px; }
+.tds-hero-logo { width: 100%; height: auto; }
+.tds-hero h1 { font: 900 clamp(38px, 6vw, 72px)/1.02 var(--display); text-transform: uppercase; color: var(--tds-yellow); margin: 10px 0 18px; }
+.tds-lead { font-size: 19px; color: rgba(243,236,221,.82); max-width: 52ch; margin: 0 0 24px; }
+.tds-statut { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.tds-pill { font: 800 .72rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .05em; border: 2px solid var(--tds-yellow); color: var(--tds-yellow); padding: 11px 14px; border-radius: 8px; }
+
+/* Programme : encart sable, lignes comme les horaires des séances */
+.tds-prog-box { background: var(--beige); padding: 44px 40px 20px; }
+.tds-prog-box .intro { color: var(--muted); }
+.tds-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 18px 0; border-top: 1px solid rgba(31,26,23,.15); }
+.tds-day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 6px 10px; border-radius: 10px; background: var(--tds-night); color: var(--tds-cream); font-family: var(--display); text-transform: uppercase; }
+.tds-day .j, .tds-day .m { font: 800 .64rem/1 var(--display); letter-spacing: .05em; }
+.tds-day .m { color: var(--tds-yellow); }
+.tds-day .n { font: 900 1.9rem/1 var(--display); }
+.tds-row h3 { font: 900 clamp(1.1rem, 2.2vw, 1.45rem)/1.1 var(--display); text-transform: uppercase; margin: 0 0 6px; }
+.tds-row .meta { margin: 0 0 6px; }
+.tds-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tds-tag { font: 700 .7rem/1 var(--body); text-transform: uppercase; letter-spacing: .03em; border: 1.5px solid var(--ink); border-radius: 4px; padding: 4px 6px; }
+.tds-tag-fort { background: var(--tds-yellow); border-color: var(--tds-yellow); color: var(--tds-night); font-weight: 800; }
+.tds-time { width: 112px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px 10px; border: 2px solid var(--ink); border-radius: 10px; background: var(--white); color: var(--ink); text-decoration: none; }
+a.tds-time:hover { background: var(--tds-yellow); border-color: var(--tds-yellow); }
+.tds-time .h { font: 900 1.6rem/1 var(--display); }
+.tds-time .r { font: 700 .64rem/1 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--tds-orange-text); }
+
+/* Banderole */
+.tds-ban { padding-top: 0; }
+.tds-banderole { margin: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 16px 36px rgba(31,26,23,.16); background: #050505; }
+.tds-banderole img { display: block; width: 100%; height: auto; }
+
+/* Hors les murs : cartes comme les événements */
+.tds-hlm { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.tds-hlm .event { background: var(--cream); border-left-color: var(--tds-orange); }
+.tds-hlm .kicker { color: var(--tds-orange-text); }
+.tds-hlm .event h3 { font-size: 20px; }
+.tds-hlm .event p:not(.kicker) { margin: 0; color: var(--muted); font-size: .95rem; }
+
+/* Infos pratiques */
+.tds .info-card h3 { color: var(--tds-orange-text); }
+.tds .prices li { border-bottom-color: var(--beige); }
+.tds-small { font-size: .92rem; color: var(--muted); }
+.tds-cafe { margin-top: 20px; background: var(--white); border-left-color: var(--tds-yellow); box-shadow: var(--shadow); }
+.tds-cafe .kicker { color: var(--tds-orange-text); }
+
+/* Suivre le festival : bandeau jaune, comme la newsletter du cinéma */
+.tds-suivre { background: var(--tds-yellow); color: var(--tds-night); }
+.tds-suivre .title::after { background: var(--tds-night); }
+.tds-suivre .btn-dark { background: var(--tds-night); color: var(--white); }
+.tds-suivre .btn-dark:hover { background: var(--white); color: var(--tds-night); }
+.tds-liens { margin: 10px 0 0; font-weight: 700; }
+.tds-liens a { color: var(--tds-night); }
+
+@media (max-width: 820px) {
+  .tds-teaser-inner, .tds-hero-box { grid-template-columns: 1fr; gap: 24px; padding: 30px 24px; }
+  .tds-teaser img { width: 130px; }
+  .tds-hero-logo { max-width: 200px; }
+  .tds-prog-box { padding: 30px 20px 10px; }
+  .tds-row { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .tds-row .tds-time { grid-column: 2; width: auto; flex-direction: row; justify-content: flex-start; gap: 10px; padding: 8px 12px; justify-self: start; }
+  .tds-time .h { font-size: 1.2rem; }
+  .tds-day .n { font-size: 1.6rem; }
+}
+/* Version simplifiée : texte seul, puis banderole */
+.tds-hero-simple { display: block; padding: 48px 52px; }
+.tds-hero-simple .tds-lead { max-width: 62ch; }
+.tds-ban { padding-top: 28px; }
+@media (max-width: 820px) { .tds-hero-simple { padding: 30px 24px; } }
+/* Bloc unique : banderole en haut, texte dessous */
+.tds-bloc { background: var(--tds-night); color: var(--tds-cream); }
+.tds-bloc-img { display: block; width: 100%; height: auto; }
+.tds-bloc-texte { padding: 32px 48px 40px; }
+.tds-bloc-texte .tds-lead { margin: 12px 0 22px; max-width: 64ch; }
+@media (max-width: 820px) { .tds-bloc-texte { padding: 24px 22px 30px; } }
+.tds-hero { padding-bottom: 60px; }
+.tds { min-height: calc(100vh - 290px); }
+/* Fond identique à celui de la banderole, texte centré */
+.tds-bloc { background: #201E1F; }
+.tds-bloc-texte { text-align: center; padding: 34px 40px 44px; }
+.tds-bloc-texte .tds-lead { margin: 12px auto 22px; }
+.tds-bloc .tds-statut { justify-content: center; }
+.tds-bloc .tds-pill { border: 0; padding: 0; font: 900 clamp(1.3rem, 2.6vw, 1.9rem)/1.2 var(--display); letter-spacing: .02em; color: var(--tds-yellow); }
+.tds-bloc .tds-pill, .tds-bloc .tds-lead { text-wrap: balance; }
