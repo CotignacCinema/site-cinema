@@ -41,8 +41,8 @@
 
   function seanceTxt(s) { return court(s.date) + " · " + s.heure + (s.version ? " · " + s.version : ""); }
 
-  function poster(f, i) {
-    var label = LABELS[f.type];
+  function poster(f, i, labelForce) {
+    var label = labelForce || LABELS[f.type];
     if (f.flyer) {
       return '<div class="poster poster-flyer"><img src="' + esc(f.flyer) + '" alt="Affiche de l\'avant-première : ' + esc(f.titre) + '" loading="lazy"></div>';
     }
@@ -225,6 +225,28 @@
     }
     setTimeout(recharger, Math.max(attente, 5000));
   })();
+
+  // Prochains rendez-vous (page Évènements) : Film Social Club, ciné-dîners, ciné-débats
+  var rdv = [];
+  films.forEach(function (f) {
+    f.avenir.forEach(function (x) {
+      var genre = x.type === "cine-diner" || x.type === "cine-debat" ? x.type : (f.type === "social-club" ? "social-club" : "");
+      if (genre) rdv.push({ f: f, s: x, genre: genre });
+    });
+  });
+  rdv.sort(function (a, b) { return key(a.s) < key(b.s) ? -1 : 1; });
+  render("liste-rendez-vous", rdv.map(function (r, i) {
+    var f = r.f;
+    return '<article class="film-card rdv-card">' +
+      '<button class="card-btn" data-film="' + f.id + '" aria-label="Voir la fiche du film ' + esc(f.titre) + '">' +
+      poster(f, i, LABELS[r.genre]) + "</button>" +
+      boutonBA(f, r.s.version) +
+      '<div class="film-body"><h3>' + esc(f.titre) + "</h3>" +
+      '<p class="rdv-date">' + esc(cap(long(r.s.date))) + " · " + esc(r.s.heure) + (r.s.version ? " · " + esc(r.s.version) : "") + "</p>" +
+      '<div class="card-actions">' + resaBtn(f) +
+      '<button class="more" data-film="' + f.id + '">Infos →</button>' +
+      "</div></div></article>";
+  }).join("") || '<p class="empty">Les prochains rendez-vous seront bientôt annoncés.</p>');
 
   // Prochain Film Social Club
   var fsc = films.filter(function (f) { return f.type === "social-club"; })[0];

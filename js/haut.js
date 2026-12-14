@@ -49,3 +49,9 @@ window.addEventListener("load", function () {
   document.querySelectorAll("[data-des-2027]").forEach(function (b) { b.innerHTML = b.getAttribute("data-des-2027"); });
   document.querySelectorAll(".tarifs-2027").forEach(function (p) { p.remove(); });
 })();
+
+/* Éléments temporaires : data-jusqu-au="AAAA-MM-JJ" → retirés le lendemain de cette date */
+(function () {
+  var d = new Date(), auj = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  document.querySelectorAll("[data-jusqu-au]").forEach(function (el) { if (auj > el.getAttribute("data-jusqu-au")) el.remove(); });
+})();

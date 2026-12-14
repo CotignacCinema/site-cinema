@@ -1002,3 +1002,14 @@ main [id] { scroll-margin-top: 84px; }
 .tarifs-2027 { margin: 12px 0 0; padding: 10px 12px; border: 2px dashed var(--red); border-radius: 10px; font-size: .88rem; line-height: 1.4; }
 .tarifs-2027 strong { display: block; color: var(--red); font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: .78rem; letter-spacing: .04em; margin-bottom: 2px; }
 .tarifs-2027 span { display: block; }
+
+/* Prochains rendez-vous (page Évènements) */
+.rdv-date { margin: 4px 0 10px; font-weight: 700; }
+
+/* Affiche à côté du Film Social Club (vacances de Noël, etc.) */
+.rdv-affiches { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 18px 0 28px; }
+.rdv-affiches .fsc { margin: 0; flex: 0 1 460px; }
+.affiche-temp { flex: 0 1 420px; display: block; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 26px rgba(31,26,23,.22); transition: transform .15s; }
+.affiche-temp:hover, .affiche-temp:focus-visible { transform: translateY(-3px); }
+.affiche-temp img { display: block; width: 100%; height: auto; }
+@media (max-width: 760px) { .rdv-affiches { flex-direction: column; } .rdv-affiches .fsc, .affiche-temp { flex: none; width: 100%; max-width: 460px; } }
