@@ -1019,5 +1019,9 @@ main [id] { scroll-margin-top: 84px; }
   background: none !important; color: var(--red) !important; box-shadow: none !important;
   border: 0 !important; padding-left: 0 !important; padding-right: 0 !important; cursor: default; pointer-events: none;
 }
-.entree-libre::before { content: "✓\00a0"; }
 .sj-time.sj-libre { background: none !important; color: var(--red) !important; border: 1px dashed currentColor !important; box-shadow: none !important; cursor: default; }
+/* Fiche film : chaque séance mène directement à sa réservation */
+.fiche-seances .fiche-seance { color: inherit; text-decoration: none; }
+.fiche-seances .fiche-seance:hover { color: var(--red); }
+.fiche-seance-r { font: 800 .68rem/1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--red); margin-left: 6px; white-space: nowrap; }
+.fiche-seance:hover .fiche-seance-r { text-decoration: underline; }

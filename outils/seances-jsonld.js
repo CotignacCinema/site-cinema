@@ -83,7 +83,7 @@ for (const f of P.films) {
     else e.inLanguage = "fr";
     e.offers = f.gratuit
       ? { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "url": SITE }
-      : { "@type": "Offer", "url": RESA + (f.resa ? "F" + f.resa + "/" : ""), "availability": "https://schema.org/InStock" };
+      : { "@type": "Offer", "url": RESA + (f.resa ? "F" + f.resa + "/D" + Math.round(Date.parse(e.startDate) / 1000) + "/" : ""), "availability": "https://schema.org/InStock" };
     evenements.push(e);
   }
 }

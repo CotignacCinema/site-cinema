@@ -33,10 +33,29 @@
     .sort(function (a, b) { return key(a.prochaine) < key(b.prochaine) ? -1 : 1; });
 
   var RESA = P.billetterie || "https://www.cotignac-marcel-pagnol.cotecine.fr/reserver/";
-  function resaUrl(f) { return RESA + (f && f.resa ? "F" + encodeURIComponent(f.resa) + "/" : ""); }
-  function resaBtn(f, cls) {
+  // Heure exacte d'une séance (heure de Paris) en secondes Unix, comme dans les adresses Cotécine (…/F123/D1798653600/)
+  function tsParis(date, heure) {
+    var m = /(\d{1,2})\s*h\s*(\d{0,2})/i.exec(heure || ""); if (!m) return 0;
+    var p = date.split("-"), utc = Date.UTC(+p[0], +p[1] - 1, +p[2], +m[1], +(m[2] || 0));
+    var off = 0;
+    try {
+      var n = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Paris", timeZoneName: "shortOffset" })
+        .formatToParts(new Date(utc)).filter(function (x) { return x.type === "timeZoneName"; })[0].value; // « GMT+1 »
+      off = parseInt(n.replace("GMT", "") || "0", 10) || 0;
+    } catch (e) { off = (+p[1] >= 4 && +p[1] <= 10) ? 2 : 1; }
+    return Math.round(utc / 1000) - off * 3600;
+  }
+  // Lien de réservation : la séance précise si on la connaît, sinon la page du film
+  function resaUrl(f, s) {
+    if (!f || !f.resa) return RESA;
+    var u = RESA + "F" + encodeURIComponent(f.resa) + "/";
+    var t = s ? tsParis(s.date, s.heure) : 0;
+    return t ? u + "D" + t + "/" : u;
+  }
+  function resaBtn(f, cls, s) {
+    if (!s && f.avenir && f.avenir.length === 1) s = f.avenir[0];
     if (f.gratuit) return '<span class="' + (cls || "btn-resa") + ' entree-libre">Entrée libre</span>';
-    return '<a class="' + (cls || "btn-resa") + '" href="' + esc(resaUrl(f)) + '" target="_blank" rel="noopener">Réserver</a>';
+    return '<a class="' + (cls || "btn-resa") + '" href="' + esc(resaUrl(f, s)) + '" target="_blank" rel="noopener">Réserver</a>';
   }
 
   function seanceTxt(s) { return court(s.date) + " · " + s.heure + (s.version ? " · " + s.version : ""); }
@@ -137,7 +156,7 @@
       var thumb = f.affiche ? '<img src="' + esc(f.affiche) + '" alt="" loading="lazy">' : '<span class="sj-ph ' + tones[f.id % tones.length] + '"></span>';
       var hours = x.s.sort(function (a, b) { return key(a) < key(b) ? -1 : 1; }).map(function (s) {
         if (f.gratuit) return '<span class="sj-time sj-libre"><span class="t-h">' + esc(s.heure) + '</span><span class="t-v">' + esc(s.version || "VF") + '</span><span class="t-r">Entrée libre</span></span>';
-        return '<a class="sj-time" href="' + esc(resaUrl(f)) + '" target="_blank" rel="noopener" aria-label="Réserver ' + esc(f.titre) + " à " + esc(s.heure) + '">' +
+        return '<a class="sj-time" href="' + esc(resaUrl(f, s)) + '" target="_blank" rel="noopener" aria-label="Réserver ' + esc(f.titre) + " à " + esc(s.heure) + '">' +
           '<span class="t-h">' + esc(s.heure) + '</span><span class="t-v">' + esc(s.version || "VF") + '</span><span class="t-r">Réserver</span></a>';
       }).join("");
       var meta = [parts[2], parts[3], parts[0]].filter(Boolean).join(" · ");
@@ -180,7 +199,7 @@
       '<div class="film-body"><h3>' + esc(f.titre) + "</h3>" +
       '<p class="meta">' + esc(f.infos) + "</p>" +
       '<div class="times">' + times + "</div>" +
-      '<div class="card-actions">' + resaBtn(f) +
+      '<div class="card-actions">' + resaBtn(f, null, ss.length === 1 ? ss[0] : null) +
       '<button class="more" data-film="' + f.id + '">Infos →</button>' +
       "</div></div></article>";
   }
@@ -243,7 +262,7 @@
       boutonBA(f, r.s.version) +
       '<div class="film-body"><h3>' + esc(f.titre) + "</h3>" +
       '<p class="rdv-date">' + esc(cap(long(r.s.date))) + " · " + esc(r.s.heure) + (r.s.version ? " · " + esc(r.s.version) : "") + "</p>" +
-      '<div class="card-actions">' + resaBtn(f) +
+      '<div class="card-actions">' + resaBtn(f, null, r.s) +
       '<button class="more" data-film="' + f.id + '">Infos →</button>' +
       "</div></div></article>";
   }).join("") || '<p class="empty">Les prochains rendez-vous seront bientôt annoncés.</p>');
@@ -318,7 +337,9 @@
       afcaeBadges(f.afcae) +
       "<p>" + esc(window.LANGUE === "en" && f.resumeEN ? f.resumeEN : f.resume) + "</p>" +
       '<h3>Séances</h3><ul class="fiche-seances">' + f.avenir.map(function (s) {
-        return "<li>" + cap(long(s.date)) + " · <b>" + esc(s.heure) + "</b>" + (s.version ? " · " + esc(s.version) : "") + (LABELS[s.type] ? " · " + LABELS[s.type] : "") + "</li>";
+        var txt = cap(long(s.date)) + " · <b>" + esc(s.heure) + "</b>" + (s.version ? " · " + esc(s.version) : "") + (LABELS[s.type] ? " · " + LABELS[s.type] : "");
+        if (f.gratuit || !f.resa) return "<li>" + txt + "</li>";
+        return '<li><a class="fiche-seance" href="' + esc(resaUrl(f, s)) + '" target="_blank" rel="noopener">' + txt + ' <span class="fiche-seance-r">Réserver →</span></a></li>';
       }).join("") + "</ul>" +
       '<div class="fiche-foot">' + resaBtn(f, "btn btn-red fiche-resa") +
       (!f.affiche ? baListe(f).map(function (x) { return '<a class="btn btn-red fiche-play" href="https://www.youtube.com/watch?v=' + esc(x[1]) + '" target="_blank" rel="noopener" data-bande="' + esc(x[1]) + '">Voir la bande-annonce' + (x[0] ? " " + x[0] : "") + "</a>"; }).join("") : "") +
