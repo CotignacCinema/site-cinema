@@ -39,6 +39,9 @@
    - seances : une ligne par séance → { date: "AAAA-MM-JJ", heure: "18h", version: "VF" }
                version : toujours "VF" ou "VOSTFR"
 
+   Après chaque modification, lancez :  node outils/seances-jsonld.js
+   (il recopie les séances dans index.html pour Google et les assistants IA).
+
    Pour ajouter un film : copiez un bloc complet { ... }, et changez le texte.
    Le texte se met toujours entre guillemets "comme ceci".
    ========================================================================== */
