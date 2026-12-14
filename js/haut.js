@@ -42,3 +42,10 @@ window.addEventListener("load", function () {
     f.reset();
   });
 })();
+
+/* Tarifs : à partir du 1er janvier 2027, les nouveaux prix remplacent les anciens et l'annonce disparaît */
+(function () {
+  if (new Date() < new Date(2027, 0, 1)) return;
+  document.querySelectorAll("[data-des-2027]").forEach(function (b) { b.innerHTML = b.getAttribute("data-des-2027"); });
+  document.querySelectorAll(".tarifs-2027").forEach(function (p) { p.remove(); });
+})();

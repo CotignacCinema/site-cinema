@@ -997,3 +997,8 @@ main [id] { scroll-margin-top: 84px; }
 /* Séance gratuite : pas de réservation */
 .entree-libre { cursor: default; }
 .sj-libre { cursor: default; }
+
+/* Annonce des tarifs 2027 (disparaît le 1er janvier, voir js/haut.js) */
+.tarifs-2027 { margin: 12px 0 0; padding: 10px 12px; border: 2px dashed var(--red); border-radius: 10px; font-size: .88rem; line-height: 1.4; }
+.tarifs-2027 strong { display: block; color: var(--red); font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: .78rem; letter-spacing: .04em; margin-bottom: 2px; }
+.tarifs-2027 span { display: block; }

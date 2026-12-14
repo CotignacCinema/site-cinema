@@ -57,13 +57,17 @@
     .tarifs .abo { display: inline-block; margin-top: 1.5mm; padding: 1.2mm 3mm; border-radius: 2mm; background: var(--red); color: #fff; font-size: 2.9mm; }
     .tarifs .abo b { color: #fff; }
     .adresse { margin-top: 3mm; text-align: center; font-size: 2.8mm; color: #6b5f55; }
+    .annonce-tarifs { margin-top: 4mm; padding: 2mm 3mm; border: .5mm dashed var(--red); border-radius: 2mm; text-align: center; font: 700 3mm/1.35 Montserrat, sans-serif; color: var(--ink); break-inside: avoid; }
+    .annonce-tarifs b { color: var(--red); text-transform: uppercase; font-weight: 900; }
+    .entete.suite { margin-bottom: 4mm; gap: 2mm; } .entete.suite img { height: 22mm; }
     .vide { text-align: center; padding: 30mm 0; font-size: 4mm; }
 
     @page { size: A4 portrait; margin: 0; }
     @media print {
       body { background: none; }
       .outils { display: none; }
-      .feuille { margin: 0; box-shadow: none; width: 210mm; height: 297mm; }
+      .feuille { margin: 0; box-shadow: none; width: 210mm; height: 297mm; min-height: 0; break-after: page; }
+      .feuille.derniere { break-after: auto; }
     }
     @media screen and (max-width: 840px) {
       .feuille { transform-origin: top left; }
@@ -87,6 +91,9 @@
 
     <div id="semaines"></div>
 
+    <!-- Annonce des tarifs 2027 : s'affiche jusqu'au 31 janvier 2027, puis disparaît -->
+    <p class="annonce-tarifs" id="annonce-tarifs"><b>Nouveaux tarifs au 1er janvier 2027</b> : plein tarif 8&nbsp;€ · tarif réduit 7&nbsp;€ · moins de 14 ans 4&nbsp;€<br>Avec la carte d'abonnement, la place reste à 6&nbsp;€.</p>
+
   </div>
 
   <script src="js/programme.js?v=12"></script>
@@ -104,6 +111,7 @@
 
     // On imprime à partir du lundi de la semaine en cours
     var debut = iso(lundi(new Date()));
+    if (iso(new Date()) > "2027-01-31") { var at = document.getElementById("annonce-tarifs"); if (at) at.remove(); }
     var lignes = [];
     films.forEach(function (f) {
       if (f.titre === "Film surprise" && false) return;
@@ -161,15 +169,45 @@
     document.getElementById("periode").innerHTML = "Programme du " + a.getDate() + (a.getMonth() !== b.getMonth() ? " " + MOIS[a.getMonth()] : "") +
       " au " + b.getDate() + " " + MOIS[b.getMonth()] + " " + b.getFullYear() + "";
 
-    // Sur petit écran, on réduit la feuille pour qu'elle tienne dans la largeur
-    function ajuste() {
-      var f = document.getElementById("feuille"), w = window.innerWidth;
-      var px = 210 * 96 / 25.4;
-      if (w < px + 20) { var k = (w - 16) / px; f.style.transform = "scale(" + k + ")"; f.style.marginBottom = (-(1 - k) * f.offsetHeight + 20) + "px"; f.style.marginLeft = "8px"; }
-      else { f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; }
+    // Découpage en plusieurs feuilles A4 : une semaine n'est jamais coupée en deux
+    var MM = 96 / 25.4, HAUT = 297 * MM, BAS = 14 * MM;
+    function paginer() {
+      var f = document.getElementById("feuille"), cont = box;
+      var items = Array.prototype.slice.call(box.children);
+      var annonce = document.getElementById("annonce-tarifs");
+      if (annonce) items.push(annonce);
+      function deborde(el) { return el.getBoundingClientRect().bottom - f.getBoundingClientRect().top > HAUT - BAS; }
+      items.forEach(function (el) {
+        if (el.parentNode !== cont) cont.appendChild(el);
+        if (deborde(el) && cont.children.length > 1) {
+          var nf = document.createElement("div");
+          nf.className = "feuille";
+          nf.innerHTML = '<div class="vertical g" aria-hidden="true"><span>HORAIRES CINÉMA</span></div>' +
+            '<div class="vertical d" aria-hidden="true"><span>MARCEL PAGNOL</span></div>' +
+            '<header class="entete suite"><img src="img/logo-rouge-profond-hd.png" alt=""><p class="periode">' +
+            document.getElementById("periode").textContent + ' · suite</p></header><div class="cont"></div>';
+          f.parentNode.insertBefore(nf, f.nextSibling);
+          f = nf; cont = nf.querySelector(".cont");
+          cont.appendChild(el);
+        }
+      });
+      f.classList.add("derniere");
     }
-    window.addEventListener("resize", ajuste); ajuste();
-    window.addEventListener("beforeprint", function () { var f = document.getElementById("feuille"); f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; });
+
+    // Sur petit écran, on réduit les feuilles pour qu'elles tiennent dans la largeur
+    function ajuste() {
+      var w = window.innerWidth, px = 210 * MM;
+      Array.prototype.forEach.call(document.querySelectorAll(".feuille"), function (f) {
+        if (w < px + 20) { var k = (w - 16) / px; f.style.transform = "scale(" + k + ")"; f.style.marginBottom = (-(1 - k) * f.offsetHeight + 20) + "px"; f.style.marginLeft = "8px"; }
+        else { f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; }
+      });
+    }
+    window.addEventListener("resize", ajuste);
+    // on attend les polices (Montserrat) avant de mesurer, sinon les tableaux paraissent plus courts
+    var polices = document.fonts ? Promise.all(["700 10px Montserrat", "800 10px Montserrat", "900 10px Montserrat", "500 10px 'DM Sans'"].map(function (x) { return document.fonts.load(x); })) : Promise.resolve();
+    var charge = new Promise(function (ok) { if (document.readyState === "complete") ok(); else window.addEventListener("load", ok); });
+    Promise.all([polices, charge]).then(function () { paginer(); ajuste(); }, function () { paginer(); ajuste(); });
+    window.addEventListener("beforeprint", function () { Array.prototype.forEach.call(document.querySelectorAll(".feuille"), function (f) { f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = ""; }); });
     window.addEventListener("afterprint", ajuste);
   })();
   </script>
