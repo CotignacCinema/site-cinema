@@ -5,7 +5,7 @@
   var JOURS = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
   var JOURS_LONGS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
   var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-  var LABELS = { "avant-premiere": "Avant-première", "social-club": "Film Social Club", "coup-de-coeur": "Coup de cœur" };
+  var LABELS = { "avant-premiere": "Avant-première", "social-club": "Film Social Club", "coup-de-coeur": "Coup de cœur", "cine-diner": "Ciné-dîner", "cine-debat": "Ciné-débat · gratuit" };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
@@ -35,6 +35,7 @@
   var RESA = P.billetterie || "https://www.cotignac-marcel-pagnol.cotecine.fr/reserver/";
   function resaUrl(f) { return RESA + (f && f.resa ? "F" + encodeURIComponent(f.resa) + "/" : ""); }
   function resaBtn(f, cls) {
+    if (f.gratuit) return '<span class="' + (cls || "btn-resa") + ' entree-libre">Entrée libre</span>';
     return '<a class="' + (cls || "btn-resa") + '" href="' + esc(resaUrl(f)) + '" target="_blank" rel="noopener">Réserver</a>';
   }
 
@@ -128,10 +129,14 @@
       var f = x.f, label = LABELS[f.type];
       var parts = (f.infos || "").split("|").map(function (t) { return t.trim(); });
       var genres = (parts[1] || "").split(",").map(function (g) { return g.trim(); }).filter(Boolean);
+      // étiquettes propres à une séance (ex. ciné-dîner)
+      var extra = x.s.map(function (s) { return LABELS[s.type]; }).filter(function (l2, i, a) { return l2 && l2 !== LABELS[f.type] && a.indexOf(l2) === i; });
       var tags = (label ? '<span class="sj-tag sj-tag-red">' + label + "</span>" : "") +
+        extra.map(function (l2) { return '<span class="sj-tag sj-tag-red">' + l2 + "</span>"; }).join("") +
         genres.map(function (g) { return '<span class="sj-tag">' + esc(g) + "</span>"; }).join("");
       var thumb = f.affiche ? '<img src="' + esc(f.affiche) + '" alt="" loading="lazy">' : '<span class="sj-ph ' + tones[f.id % tones.length] + '"></span>';
       var hours = x.s.sort(function (a, b) { return key(a) < key(b) ? -1 : 1; }).map(function (s) {
+        if (f.gratuit) return '<span class="sj-time sj-libre"><span class="t-h">' + esc(s.heure) + '</span><span class="t-v">' + esc(s.version || "VF") + '</span><span class="t-r">Entrée libre</span></span>';
         return '<a class="sj-time" href="' + esc(resaUrl(f)) + '" target="_blank" rel="noopener" aria-label="Réserver ' + esc(f.titre) + " à " + esc(s.heure) + '">' +
           '<span class="t-h">' + esc(s.heure) + '</span><span class="t-v">' + esc(s.version || "VF") + '</span><span class="t-r">Réserver</span></a>';
       }).join("");
@@ -230,7 +235,9 @@
     "Cannes": { nom: "Festival de Cannes", logo: "img/festivals/cannes.png" },
     "Venise": { nom: "Mostra de Venise", logo: "img/festivals/venise.png" },
     "Berlin": { nom: "Berlinale", logo: "img/festivals/berlin.png" },
-    "Toronto": { nom: "Festival de Toronto", logo: "img/festivals/toronto.png" }
+    "Toronto": { nom: "Festival de Toronto", logo: "img/festivals/toronto.png" },
+    "Locarno": { nom: "Festival de Locarno", logo: "" },
+    "Angoulême": { nom: "Festival du film francophone d'Angoulême", logo: "" }
   };
   function festivalInfo(nom) { return nom ? (FESTIVALS[nom] || { nom: "Festival de " + nom, logo: "" }) : null; }
   // Ligne texte : le prix reçu, ou « Sélection », puis le nom du festival
@@ -287,9 +294,9 @@
       '<p class="meta">' + esc(f.infos) + "</p>" +
       festivalTexte(f.festival, f.prix) +
       afcaeBadges(f.afcae) +
-      "<p>" + esc(f.resume) + "</p>" +
+      "<p>" + esc(window.LANGUE === "en" && f.resumeEN ? f.resumeEN : f.resume) + "</p>" +
       '<h3>Séances</h3><ul class="fiche-seances">' + f.avenir.map(function (s) {
-        return "<li>" + cap(long(s.date)) + " · <b>" + esc(s.heure) + "</b>" + (s.version ? " · " + esc(s.version) : "") + "</li>";
+        return "<li>" + cap(long(s.date)) + " · <b>" + esc(s.heure) + "</b>" + (s.version ? " · " + esc(s.version) : "") + (LABELS[s.type] ? " · " + LABELS[s.type] : "") + "</li>";
       }).join("") + "</ul>" +
       '<div class="fiche-foot">' + resaBtn(f, "btn btn-red fiche-resa") +
       (!f.affiche ? baListe(f).map(function (x) { return '<a class="btn btn-red fiche-play" href="https://www.youtube.com/watch?v=' + esc(x[1]) + '" target="_blank" rel="noopener" data-bande="' + esc(x[1]) + '">Voir la bande-annonce' + (x[0] ? " " + x[0] : "") + "</a>"; }).join("") : "") +

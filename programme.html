@@ -89,7 +89,7 @@
 
   </div>
 
-  <script src="js/programme.js"></script>
+  <script src="js/programme.js?v=12"></script>
   <script>
   (function () {
     var P = window.PROGRAMME || {}, films = P.films || [];
@@ -126,6 +126,8 @@
       extra.push(l.s.version || "VF");
       if (l.f.type === "avant-premiere") extra.push("avant-première");
       if (l.f.type === "social-club") extra.push("Film Social Club");
+      if (l.s.type === "cine-diner") extra.push("ciné-dîner");
+      if (l.s.type === "cine-debat") extra.push("ciné-débat, gratuit");
       return esc(l.f.titre) + (extra.length ? " <em>(" + esc(extra.join(", ")) + ")</em>" : "");
     }
 
@@ -136,7 +138,7 @@
       var rangs = {}, ordre = [];
       L.slice().sort(function (a, b) { return (a.s.date + minutes(a.s.heure) / 10000) < (b.s.date + minutes(b.s.heure) / 10000) ? -1 : 1; })
         .forEach(function (l) {
-          var id = l.f.titre + "|" + (l.s.version || "");
+          var id = l.f.titre + "|" + (l.s.version || "") + "|" + (l.s.type || "");
           if (!rangs[id]) { rangs[id] = { l: l, h: {} }; ordre.push(id); }
           (rangs[id].h[l.s.date] = rangs[id].h[l.s.date] || []).push(heure(l.s.heure));
         });
