@@ -1013,3 +1013,11 @@ main [id] { scroll-margin-top: 84px; }
 .affiche-temp:hover, .affiche-temp:focus-visible { transform: translateY(-3px); }
 .affiche-temp img { display: block; width: 100%; height: auto; }
 @media (max-width: 760px) { .rdv-affiches { flex-direction: column; } .rdv-affiches .fsc, .affiche-temp { flex: none; width: 100%; max-width: 460px; } }
+
+/* « Entrée libre » : une simple mention, pas un bouton */
+.btn-resa.entree-libre, .btn.entree-libre, .entree-libre {
+  background: none !important; color: var(--red) !important; box-shadow: none !important;
+  border: 0 !important; padding-left: 0 !important; padding-right: 0 !important; cursor: default; pointer-events: none;
+}
+.entree-libre::before { content: "✓\00a0"; }
+.sj-time.sj-libre { background: none !important; color: var(--red) !important; border: 1px dashed currentColor !important; box-shadow: none !important; cursor: default; }
