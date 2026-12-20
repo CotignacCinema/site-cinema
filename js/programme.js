@@ -74,7 +74,7 @@ window.PROGRAMME = {
       infos: "Avant-première surprise",
       resume: "Faites confiance à votre programmateur, Rock, avec un film surprise choisi avec amour !",
       resumeEN: "Trust your programmer, Rock, with a surprise film chosen with love!",
-      type: "avant-premiere", festival: "", affiche: "affiches/film-surprise.jpg", resa: "",
+      type: "avant-premiere", festival: "", affiche: "affiches/film-surprise.jpg", resa: "381304",
       seances: [{ date: "2027-01-04", heure: "18h", version: "VOSTFR" }]
     },
 
