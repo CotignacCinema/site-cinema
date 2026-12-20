@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="js/langue.js?v=13"></script>
+  <title>Horaires des séances · Cinéma Marcel Pagnol · Cotignac</title>
+  <meta name="description" content="Les horaires des séances du Cinéma Marcel Pagnol de Cotignac, jour par jour, avec la réservation en ligne.">
+  <meta property="og:title" content="Cinéma Marcel Pagnol · Cotignac">
+  <meta property="og:description" content="Programme, avant-premières et soirées du cinéma de Cotignac (Var).">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cinéma Marcel Pagnol · Cotignac">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://cotignac-cinema.fr/horaires.html">
+  <meta property="og:image" content="https://cotignac-cinema.fr/img/apercu-partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo du Cinéma Marcel Pagnol, Cotignac">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body class="page-horaires">
+
+  <!-- Logo (dessin du clap réutilisé dans l'en-tête et le pied de page) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="clap" viewBox="0 -24 122 76">
+        <g transform="rotate(-20 6 30)">
+          <rect x="4" y="18" width="112" height="12" rx="2" fill="currentColor"/>
+          <g fill="#fff"><path d="M16 20h10l-6 8H10z"/><path d="M38 20h10l-6 8H32z"/><path d="M60 20h10l-6 8H54z"/><path d="M82 20h10l-6 8H76z"/><path d="M104 20h8l-6 8H98z"/></g>
+        </g>
+        <rect x="4" y="34" width="112" height="16" rx="2" fill="currentColor"/>
+        <g fill="#fff"><path d="M18 37h12l-6 10H12z"/><path d="M44 37h12l-6 10H38z"/><path d="M70 37h12l-6 10H64z"/><path d="M96 37h12l-6 10H90z"/></g>
+        <circle cx="7" cy="32" r="5" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner header-centre">
+      <a class="logo" href="index.html#top" aria-label="Cinéma Marcel Pagnol, accueil">
+        <img class="logo-img" src="img/logo-rouge-profond-hd.png" width="62" height="76" alt="Cinéma Marcel Pagnol">
+      </a>
+      <button class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="nav">
+        <div class="nav-g">
+          <a href="horaires.html" aria-current="page">Horaires</a>
+          <a href="evenements.html">Évènements</a>
+          <a href="toiles-du-sud.html">Toiles du Sud</a>
+        </div>
+        <div class="nav-d">
+          <a href="le-cinema.html">Le cinéma</a>
+          <a href="partenaires.html">Partenaires</a>
+          <a href="index.html#infos">Infos</a>
+          </div>
+      </nav>
+    </div>
+  </header>
+
+  
+  <main id="top">
+
+    <section id="horaires" class="band band-horaires">
+      <div class="horaires-box">
+      <div class="wrap">
+        <div class="title-row">
+          <h1 class="title page-title">Horaires des séances</h1>
+          <a class="imprimer" href="programme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v4H7zM5 8h14a2 2 0 0 1 2 2v6h-4v5H7v-5H3v-6a2 2 0 0 1 2-2zm4 8v3h6v-3zm9-5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Programme à imprimer</a>
+        </div>
+      </div>
+      <div class="jours-bar">
+        <div class="wrap jours-wrap">
+          <button class="jours-nav prev" aria-label="Jours précédents">‹</button>
+          <div id="jours" class="jours" role="tablist" aria-label="Choisir un jour"></div>
+          <button class="jours-nav next" aria-label="Jours suivants">›</button>
+        </div>
+      </div>
+      <div class="wrap">
+        <p id="jour-titre" class="jour-titre"></p>
+        <div id="seances-jour" class="seances-jour"></div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-centre"><a class="logo logo-light" href="index.html#top">
+        <img class="logo-img" src="img/logo-beige.png" width="62" height="76" alt="Cinéma Marcel Pagnol">
+      </a><p class="footer-reseaux"><a href="https://www.facebook.com/share/1FUwyadnaA/" target="_blank" rel="noopener" aria-label="Facebook du Cinéma Marcel Pagnol"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg></a><a href="https://www.instagram.com/cotignac_cinema/" target="_blank" rel="noopener" aria-label="Instagram du Cinéma Marcel Pagnol"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21 8.1c-.1-1.5-.4-2.8-1.5-3.9S17.1 2.8 15.6 2.7C14.1 2.6 9.9 2.6 8.4 2.7 6.9 2.8 5.6 3.1 4.5 4.2S3 6.6 2.9 8.1c-.1 1.5-.1 5.7 0 7.2.1 1.5.4 2.8 1.5 3.9s2.4 1.4 3.9 1.5c1.5.1 5.7.1 7.2 0 1.5-.1 2.8-.4 3.9-1.5s1.4-2.4 1.5-3.9c.1-1.5.1-5.7 0-7.2zm-2 9.1c-.3.8-.9 1.4-1.7 1.7-1.2.5-3.9.4-5.3.4s-4.1.1-5.3-.4c-.8-.3-1.4-.9-1.7-1.7-.5-1.2-.4-3.9-.4-5.3s-.1-4.1.4-5.3c.3-.8.9-1.4 1.7-1.7 1.2-.5 3.9-.4 5.3-.4s4.1-.1 5.3.4c.8.3 1.4.9 1.7 1.7.5 1.2.4 3.9.4 5.3s.1 4.1-.4 5.3z"/></svg></a></p></div>
+      <p class="footer-adresse"><strong>Cinéma Marcel Pagnol</strong><br>Le Grainage, 8 rue Saint-Joseph<br>83 570 Cotignac<br><a href="tel:+33494691343">04 94 69 13 43</a></p>
+      <nav class="footer-liens" aria-label="Liens utiles"><a href="le-cinema.html">Le cinéma · Nous soutenir</a><a href="partenaires.html">Nos partenaires</a><span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span><a href="index.html#contact">Contact</a><a href="index.html#newsletter">Newsletter</a><a href="programme.html">Programme à imprimer</a></nav>
+    </div>
+    <p class="copy">© <span id="annee">2026</span> Cinéma Marcel Pagnol</p>
+  </footer>
+
+  <dialog id="fiche" class="fiche" aria-label="Fiche du film">
+    <button class="fiche-close" aria-label="Fermer">×</button>
+    <div class="fiche-body"></div>
+  </dialog>
+
+  <script src="js/programme.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
+  <script src="js/haut.js?v=3"></script>
+</body>
+</html>

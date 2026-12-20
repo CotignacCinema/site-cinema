@@ -1025,3 +1025,8 @@ main [id] { scroll-margin-top: 84px; }
 .fiche-seances .fiche-seance:hover { color: var(--red); }
 .fiche-seance-r { font: 800 .68rem/1 var(--display); text-transform: uppercase; letter-spacing: .05em; color: var(--red); margin-left: 6px; white-space: nowrap; }
 .fiche-seance:hover .fiche-seance-r { text-decoration: underline; }
+
+/* Accueil : bouton vers la page des horaires */
+.lien-horaires { text-align: center; margin: 30px 0 0; }
+/* Page Horaires : le titre de la page reprend la place du titre de section */
+.page-horaires .band-horaires { padding-top: 40px; }

@@ -176,7 +176,10 @@
   var jl = document.getElementById("jours");
   if (jl) {
     jl.addEventListener("click", function (e) {
-      var b = e.target.closest(".jour"); if (b) showDay(b.getAttribute("data-date"));
+      var b = e.target.closest(".jour"); if (!b) return;
+      var d = b.getAttribute("data-date"); showDay(d);
+      // l'adresse garde le jour choisi (horaires.html#2026-12-27), pratique à partager
+      try { history.replaceState(null, "", "#" + d); } catch (err) {}
     });
     [].forEach.call(document.querySelectorAll(".jours-nav"), function (btn) {
       btn.addEventListener("click", function () {
@@ -184,7 +187,14 @@
       });
     });
   }
-  if (dates.length) showDay(dates[0]);
+  // jour demandé dans l'adresse (horaires.html#2026-12-27), sinon le premier jour
+  var jourDemande = decodeURIComponent((location.hash || "").slice(1));
+  if (dates.length) {
+    var j0 = dates.indexOf(jourDemande) >= 0 ? jourDemande : dates[0];
+    showDay(j0);
+    var bj = jl && jl.querySelector('.jour[data-date="' + j0 + '"]');
+    if (bj && j0 !== dates[0]) bj.scrollIntoView({ block: "nearest", inline: "center" });
+  }
   else render("seances-jour", '<p class="empty">Aucune séance programmée pour le moment.</p>');
 
   // Encart du haut : « Séances aujourd'hui » s'il y en a, sinon « Prochaines séances »

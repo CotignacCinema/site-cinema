@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="js/langue.js?v=13"></script>
+  <script>if (location.hash === "#horaires") location.replace("horaires.html");</script>
   <title>Cinéma Marcel Pagnol · Cotignac</title>
   <meta name="description" content="Le cinéma de Cotignac, en plein cœur du village. Programme, avant-premières, ciné-club, ciné-dîners et séances jeune public.">
   <meta property="og:title" content="Cinéma Marcel Pagnol · Cotignac">
@@ -47,7 +48,7 @@
     "amenityFeature": [{ "@type": "LocationFeatureSpecification", "name": "Accès PMR et ascenseur", "value": true }]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=16">
+  <link rel="stylesheet" href="css/style.css?v=17">
   <link rel="stylesheet" href="css/festival.css">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
@@ -2068,7 +2069,7 @@
       </button>
       <nav id="menu" class="nav">
         <div class="nav-g">
-          <a href="#horaires">Horaires</a>
+          <a href="horaires.html">Horaires</a>
           <a href="evenements.html">Évènements</a>
           <a href="toiles-du-sud.html">Toiles du Sud</a>
         </div>
@@ -2090,6 +2091,7 @@
           <h2 id="prochaines-titre" class="title">Prochaines séances</h2>
         </div>
         <div id="liste-prochaines" class="grid grid-4"></div>
+        <p class="lien-horaires"><a class="btn btn-red btn-big" href="horaires.html">Tous les horaires →</a></p>
       </div>
     </section>
 
@@ -2112,27 +2114,6 @@
       </div>
     </section>
 
-    <section id="horaires" class="band band-horaires">
-      <div class="horaires-box">
-      <div class="wrap">
-        <div class="title-row">
-          <h2 class="title">Horaires des séances</h2>
-          <a class="imprimer" href="programme.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v4H7zM5 8h14a2 2 0 0 1 2 2v6h-4v5H7v-5H3v-6a2 2 0 0 1 2-2zm4 8v3h6v-3zm9-5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>Programme à imprimer</a>
-        </div>
-      </div>
-      <div class="jours-bar">
-        <div class="wrap jours-wrap">
-          <button class="jours-nav prev" aria-label="Jours précédents">‹</button>
-          <div id="jours" class="jours" role="tablist" aria-label="Choisir un jour"></div>
-          <button class="jours-nav next" aria-label="Jours suivants">›</button>
-        </div>
-      </div>
-      <div class="wrap">
-        <p id="jour-titre" class="jour-titre"></p>
-        <div id="seances-jour" class="seances-jour"></div>
-      </div>
-      </div>
-    </section>
 
     <section class="band tds-teaser" aria-labelledby="tds-teaser-titre">
       <div class="wrap tds-teaser-inner">
@@ -2247,7 +2228,7 @@
   </dialog>
 
   <script src="js/programme.js?v=13"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/app.js?v=13"></script>
   <script src="js/haut.js?v=3"></script>
 </body>
 </html>
